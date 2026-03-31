@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleek Menu | مينو طالع عمرك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#1a1a1a;--white:#fff;--green:#2d6a2d;--gold:#d4a843;--light-bg:#f8f5ee;--card-bg:#fff;--checker:#1a4a1a}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Cairo',sans-serif;background:var(--light-bg);color:var(--black);min-height:100vh}
+    .checker-bar{height:22px;background:repeating-linear-gradient(90deg,var(--checker) 0,var(--checker) 22px,var(--white) 22px,var(--white) 44px)}
+    .hero{background:var(--black);padding:0;position:relative}
+    .hero-inner{padding:28px 24px 24px;display:flex;align-items:center;justify-content:center}
+    .hero-title{text-align:center}
+    .hero-title .arabic{font-size:2.4rem;font-weight:900;color:var(--white);line-height:1.1}
+    .hero-title .fleek{font-size:3rem;font-weight:900;color:var(--gold);letter-spacing:2px}
+    .hero-subtitle{color:#aaa;font-size:.95rem;margin-top:6px}
+    .nav-tabs{background:var(--black);padding:0 12px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+    .nav-tabs::-webkit-scrollbar{display:none}
+    .nav-tab{background:transparent;border:2px solid #444;color:#ccc;padding:7px 18px;border-radius:30px;font-family:'Cairo',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s}
+    .nav-tab.active,.nav-tab:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+    .section{display:none;padding:24px 16px 40px;max-width:700px;margin:0 auto}
+    .section.active{display:block}
+    .section-title{text-align:center;font-size:1.6rem;font-weight:900;color:var(--green);margin-bottom:6px;position:relative;display:flex;align-items:center;justify-content:center;gap:10px}
+    .section-title::before,.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(to right,transparent,var(--green))}
+    .section-title::after{background:linear-gradient(to left,transparent,var(--green))}
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+    .menu-grid.single{grid-template-columns:1fr}
+    .menu-grid.triple{grid-template-columns:1fr 1fr 1fr}
+    .card{background:var(--card-bg);border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.10);transition:transform .2s,box-shadow .2s;position:relative}
+    .card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.16)}
+    .card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+    .card-body{padding:12px 14px 14px}
+    .card-name{font-size:1.05rem;font-weight:900;color:var(--black);line-height:1.2}
+    .card-desc{font-size:.78rem;color:#666;margin-top:4px;line-height:1.4}
+    .card-price{display:inline-block;background:var(--green);color:#fff;font-size:1.1rem;font-weight:900;padding:4px 14px;border-radius:20px;margin-top:10px}
+    .card-price span{font-size:.75rem;font-weight:400;opacity:.85}
+    .badge-new{position:absolute;top:10px;right:10px;background:#e63030;color:#fff;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+    .sizes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+    .size-chip{text-align:center;background:var(--light-bg);border-radius:10px;padding:6px 4px}
+    .size-chip .grams{font-size:.7rem;color:#888}
+    .size-chip .price{font-size:1rem;font-weight:900;color:var(--green)}
+    .drinks-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+    .drink-row{background:var(--card-bg);border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+    .drink-name{font-size:1.05rem;font-weight:700}
+    .drink-price{background:var(--green);color:#fff;font-weight:900;font-size:1rem;padding:5px 16px;border-radius:20px}
+    .drinks-note{text-align:center;margin-top:28px;font-size:1rem;font-weight:700;color:var(--green);background:#edf7ed;padding:14px 20px;border-radius:14px}
+    .extras-box{background:#fff8e7;border:2px dashed var(--gold);border-radius:14px;padding:14px 18px;margin-top:10px;font-size:.85rem;color:#555;line-height:1.8}
+    .extras-box strong{color:var(--black)}
+    .footer{background:var(--black);color:#888;text-align:center;padding:24px 16px;font-size:.82rem}
+    .footer .fleek-footer{color:var(--gold);font-size:1.2rem;font-weight:900;display:block;margin-bottom:4px}
+    @media(max-width:400px){.menu-grid{grid-template-columns:1fr}.menu-grid.triple{grid-template-columns:1fr 1fr}.hero-title .arabic{font-size:1.8rem}.hero-title .fleek{font-size:2.2rem}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="checker-bar"></div>
+  <div class="hero-inner">
+    <div class="hero-title">
+      <div class="arabic">مينو طالع عمرك</div>
+      <div class="fleek">Fleek</div>
+      <div class="hero-subtitle">اختار وطلب وانبسط</div>
+    </div>
+  </div>
+  <div class="checker-bar"></div>
+</header>
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('starters')">الافتتاحية</button>
+  <button class="nav-tab" onclick="showSection('chicken')">الجداد</button>
+  <button class="nav-tab" onclick="showSection('burgers')">البرجر</button>
+  <button class="nav-tab" onclick="showSection('brioche')">البريوش</button>
+  <button class="nav-tab" onclick="showSection('crispy')">الكرسبي</button>
+  <button class="nav-tab" onclick="showSection('drinks')">المشروبات</button>
+</nav>
+
+<!-- STARTERS -->
+<section class="section active" id="starters">
+  <h2 class="section-title">الافتتاحية</h2>
+  <div class="menu-grid">
+    <div class="card"><img class="card-img" src="images/kresbi_series.jpg" alt="كسربي سرس"><div class="card-body"><div class="card-name">كسربي سرس</div><div class="card-price">35 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/asado_chips.jpg" alt="اسادو قشبس"><div class="card-body"><div class="card-name">اسادو قشبس</div><div class="card-price">35 <span>ر.س</span></div></div></div>
+  </div>
+  <div class="menu-grid triple" style="margin-top:16px">
+    <div class="card"><img class="card-img" src="images/chips.jpg" alt="قشبس"><div class="card-body"><div class="card-name">قشبس</div><div class="card-price">15 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/onion_rings.jpg" alt="اصابع بصل"><div class="card-body"><div class="card-name">اصابع بصل</div><div class="card-price">20 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/borbora.jpg" alt="بربره"><div class="card-body"><div class="card-name">بربره</div><div class="card-price">20 <span>ر.س</span></div></div></div>
+  </div>
+  <div class="menu-grid" style="margin-top:16px">
+    <div class="card"><img class="card-img" src="images/potato.jpg" alt="بوتيتو"><div class="card-body"><div class="card-name">بوتيتو</div><div class="card-price">20 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/cheesy_chips.jpg" alt="قشيزي قشبس"><div class="card-body"><div class="card-name">قشيزي قشبس</div><div class="card-price">25 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/cheesy_borbora.jpg" alt="قشيزي بربره"><div class="card-body"><div class="card-name">قشيزي بربره</div><div class="card-price">25 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/mozzarella.jpg" alt="اصابع موتسريلا"><div class="card-body"><div class="card-name">اصابع موتسريلا</div><div class="card-price">25 <span>ر.س</span></div></div></div>
+  </div>
+</section>
+
+<!-- CHICKEN -->
+<section class="section" id="chicken">
+  <h2 class="section-title">شلة المميزين الجداد 200 غرام</h2>
+  <div class="menu-grid">
+    <div class="card"><div class="badge-new">NEW</div><img class="card-img" src="images/buffalo_wings.jpg" alt="بافلو وينجز"><div class="card-body"><div class="card-name">بافلو وينجز</div><div class="card-desc">خلطة جناح مع باربكيو ورشة سمسم</div><div class="card-price">30 <span>ر.س</span></div></div></div>
+    <div class="card"><div class="badge-new">NEW</div><img class="card-img" src="images/six_sliders.jpg" alt="الستة سليندر"><div class="card-body"><div class="card-name">الستة سليندر</div><div class="card-desc">داتجفت شرس وبيبي هار، مش تقول ما حكينا هاش "جرريف"</div><div class="card-price">35 <span>ر.س</span></div></div></div>
+  </div>
+  <div class="menu-grid triple" style="margin-top:16px">
+    <div class="card"><div class="badge-new">NEW</div><img class="card-img" src="images/tashatshuri.jpg" alt="تشعتشوري"><div class="card-body"><div class="card-name">تشعتشوري</div><div class="card-desc">برجر جاي من الارجنتين يعني تعبان بالسفر</div><div class="card-price">60 <span>ر.س</span></div></div></div>
+    <div class="card"><div class="badge-new">NEW</div><img class="card-img" src="images/roast_beef.jpg" alt="روست بيف"><div class="card-body"><div class="card-name">روست بيف</div><div class="card-desc">روستبيف واو مع خردل ديجون وعسل</div><div class="card-price">65 <span>ر.س</span></div></div></div>
+    <div class="card"><div class="badge-new">NEW</div><img class="card-img" src="images/mokram.jpg" alt="موكرام"><div class="card-body"><div class="card-name">موكرام</div><div class="card-desc">جماعة الهاي كلاس هاض برجر راقي جدا</div><div class="card-price">60 <span>ر.س</span></div></div></div>
+  </div>
+</section>
+
+<!-- BURGERS -->
+<section class="section" id="burgers">
+  <h2 class="section-title">برجر سماش / عادي</h2>
+  <p style="text-align:center;color:#666;font-size:.9rem;margin-top:6px">كاو بيبي مع شبس وعلى الون</p>
+  <div class="card" style="margin-top:16px">
+    <img class="card-img" src="images/smash_burger.jpg" alt="برجر سماش" style="aspect-ratio:16/7;object-fit:cover">
+    <div class="card-body">
+      <div class="card-name">برجر سماش / عادي</div>
+      <div class="sizes-grid">
+        <div class="size-chip"><div class="grams">100 غرام</div><div class="price">35</div></div>
+        <div class="size-chip"><div class="grams">200 غرام</div><div class="price">55</div></div>
+        <div class="size-chip"><div class="grams">300 غرام</div><div class="price">65</div></div>
+        <div class="size-chip"><div class="grams">400 غرام</div><div class="price">75</div></div>
+      </div>
+      <div class="extras-box" style="margin-top:12px"><strong>اضافات الي علمنا:</strong> بصل / بندورة / حلابينيو / خس / خيار مكبوس / جبنة<br><strong>اضافة الي همباري:</strong> اناناس ب5 / كنف قريفة ب5 / اسادو ب10</div>
+    </div>
+  </div>
+  <h2 class="section-title" style="margin-top:28px">شلة المميزين 200 غرام</h2>
+  <div class="menu-grid" style="margin-top:16px">
+    <div class="card"><img class="card-img" src="images/juicy_lucy.jpg" alt="جوسي لوسي"><div class="card-body"><div class="card-name">جوسي لوسي</div><div class="card-desc">مميز بالبصل المكرمل، حلو ومحلى</div><div class="card-price">60 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/kuwaiti.jpg" alt="الكويتي"><div class="card-body"><div class="card-name">الكويتي</div><div class="card-desc">اسادو ومدخن بنزل مع شو</div><div class="card-price">65 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/alsand.jpg" alt="السند"><div class="card-body"><div class="card-name">السند</div><div class="card-desc">فقع شقلي برا استيراد</div><div class="card-price">60 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/texas.jpg" alt="تكساس"><div class="card-body"><div class="card-name">تكساس</div><div class="card-desc">كنف مع سلامة مع فقع، اضرب وادعيلي</div><div class="card-price">65 <span>ر.س</span></div></div></div>
+  </div>
+</section>
+
+<!-- BRIOCHE -->
+<section class="section" id="brioche">
+  <h2 class="section-title">البريوش الفرنسي</h2>
+  <p style="text-align:center;color:#888;font-size:.88rem;margin-top:4px">هاض بدون شبس ساحقونا</p>
+  <div class="menu-grid single" style="margin-top:16px">
+    <div class="card"><img class="card-img" src="images/classic_brioche.jpg" alt="الكلاسيك" style="aspect-ratio:16/7;object-fit:cover"><div class="card-body"><div class="card-name">الكلاسيك</div><div class="card-price">30 <span>ر.س</span></div></div></div>
+  </div>
+  <div class="menu-grid" style="margin-top:16px">
+    <div class="card"><img class="card-img" src="images/classic_azma.jpg" alt="ازمة كلاسيكية"><div class="card-body"><div class="card-name">ازمة كلاسيكية</div><div class="card-desc">خلطة برجر محبوس مع جبنة الشيدر وبنطع قناعة الجبنة عادي</div><div class="card-price">30 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/dasama_azma.jpg" alt="ازمة دسامة"><div class="card-body"><div class="card-name">ازمة دسامة</div><div class="card-desc">برجر محبوس مع اسادو ومدخن مع خلطة الصوص الخاصة</div><div class="card-price">35 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/saada_azma.jpg" alt="ازمة سعادة"><div class="card-body"><div class="card-name">ازمة سعادة</div><div class="card-desc">خلطة برجر محبوس مع جبنة الشيدر، بخزلة الدارك، والفقع الاستيراد حقنا</div><div class="card-price">35 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/kresbi_azma.jpg" alt="ازمة كرسبي"><div class="card-body"><div class="card-name">ازمة كرسبي</div><div class="card-desc">خلطة كرسبي كوتينج اصلية مع الكلاسك الشريم بته انه الدقة</div><div class="card-price">30 <span>ر.س</span></div></div></div>
+  </div>
+</section>
+
+<!-- CRISPY -->
+<section class="section" id="crispy">
+  <h2 class="section-title">صفحة ال كرسبي</h2>
+  <p style="text-align:center;color:#888;font-size:.88rem;margin-top:4px">هاض مع خبس نقلقوش</p>
+  <div style="margin-top:16px">
+    <div class="card">
+      <img class="card-img" src="images/crispy_sandwich.jpg" alt="الكرسبي" style="aspect-ratio:16/7;object-fit:cover">
+      <div class="card-body">
+        <div class="card-name">صفحة ال كرسبي</div>
+        <div style="display:flex;gap:12px;margin-top:10px">
+          <div style="text-align:center;flex:1;background:#f5f5f5;border-radius:12px;padding:10px"><div style="font-size:.8rem;color:#888">عادي</div><div style="font-size:1.4rem;font-weight:900;color:var(--green)">45</div></div>
+          <div style="text-align:center;flex:1;background:#f5f5f5;border-radius:12px;padding:10px"><div style="font-size:.8rem;color:#888">دابل</div><div style="font-size:1.4rem;font-weight:900;color:var(--green)">55</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h2 class="section-title" style="margin-top:28px">سلطات يا بتعون الدايت</h2>
+  <div class="menu-grid" style="margin-top:16px">
+    <div class="card"><img class="card-img" src="images/caesar_salad.jpg" alt="سيزار واخوانة"><div class="card-body"><div class="card-name">سيزار واخوانة</div><div class="card-price">35 <span>ر.س</span></div></div></div>
+    <div class="card"><img class="card-img" src="images/fattoush.jpg" alt="فتوش فلبك"><div class="card-body"><div class="card-name">فتوش فلبك</div><div class="card-price">30 <span>ر.س</span></div></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="card-body" style="padding:18px"><div class="card-name" style="font-size:1.1rem">وفي كمان سلطة كرسبي</div><div class="card-price" style="margin-top:10px">35 <span>ر.س</span></div></div></div>
+</section>
+
+<!-- DRINKS -->
+<section class="section" id="drinks">
+  <h2 class="section-title">مشروبات</h2>
+  <div class="drinks-list">
+    <div class="drink-row"><div class="drink-name">مشروب غازي صغير</div><div class="drink-price">10</div></div>
+    <div class="drink-row"><div class="drink-name">مياه صغير</div><div class="drink-price">8</div></div>
+    <div class="drink-row"><div class="drink-name">مشروب غازي كبير</div><div class="drink-price">20</div></div>
+  </div>
+  <div class="drinks-note">موخيتو راح نفوت لقدام 🥤</div>
+</section>
+
+<footer class="footer">
+  <span class="fleek-footer">Fleek | مينو طالع عمرك</span>
+  الأسعار بالريال السعودي
+</footer>
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
